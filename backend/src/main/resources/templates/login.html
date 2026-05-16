@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Đăng nhập</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; }
+        .container { width: 320px; margin: 80px auto; padding: 24px; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+        .container h1 { margin-bottom: 16px; font-size: 24px; }
+        .field { margin-bottom: 12px; }
+        .field label { display: block; margin-bottom: 4px; }
+        .field input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        .actions { margin-top: 16px; }
+        .actions button { width: 100%; padding: 10px; border: none; background: #1976d2; color: white; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        .actions button:hover { background: #125ea7; }
+        .message { color: red; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Đăng nhập</h1>
+    <form th:action="@{/login}" method="post">
+        <div class="field">
+            <label for="username">Tên đăng nhập</label>
+            <input type="text" id="username" name="username" required />
+        </div>
+        <div class="field">
+            <label for="password">Mật khẩu</label>
+            <input type="password" id="password" name="password" required />
+        </div>
+        <div class="actions">
+            <button type="submit">Đăng nhập</button>
+        </div>
+        <div class="message" th:if="${param.error}">Tên đăng nhập hoặc mật khẩu không đúng</div>
+        <div class="message" th:if="${param.logout}">Bạn đã đăng xuất</div>
+    </form>
+</div>
+</body>
+</html>

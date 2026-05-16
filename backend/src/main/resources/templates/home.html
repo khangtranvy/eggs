@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Trang chính</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f7fb; }
+        .page { width: 640px; margin: 80px auto; padding: 24px; background: white; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+        .page h1 { margin-bottom: 16px; }
+        .page p { color: #333; }
+        .logout { margin-top: 24px; }
+        .logout a { color: #1976d2; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+<div class="page">
+    <h1>Xin chào, <span th:text="${username}">Người dùng</span></h1>
+    <p>Đăng nhập thành công. Bạn có thể sử dụng API <code>/api/auth/login</code> để nhận thông tin người dùng, quyền và các trại quản lý.</p>
+    <div class="logout"><a th:href="@{/logout}">Đăng xuất</a></div>
+</div>
+</body>
+</html>
