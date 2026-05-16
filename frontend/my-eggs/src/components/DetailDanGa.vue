@@ -114,7 +114,7 @@
       </el-card>
 
       <!-- Vẽ biểu đồ ở đây -->
-      <el-card class="chart-card half-card">
+      <el-card class="chart-card half-card bieu-do-list-card" >
           <div slot="header" class="clearfix">
             <span>Biểu đồ số lượng trứng theo tuổi</span>
           </div>
@@ -447,6 +447,10 @@ export default {
 }
 
 .lo-trung-list-card {
+  margin-top: 20px;
+}
+
+.bieu-do-list-card {
   margin-top: 20px;
 }
 
